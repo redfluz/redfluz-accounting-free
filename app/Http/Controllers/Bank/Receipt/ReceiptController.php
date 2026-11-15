@@ -62,6 +62,8 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
+use function is_string;
+
 class ReceiptController extends Controller
 {
     use GeneratesDocumentNumber;

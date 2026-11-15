@@ -38,6 +38,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
+use function is_string;
+
 /**
  * Class CancelledController
  *

@@ -39,6 +39,8 @@ use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 
+use function is_numeric;
+
 /**
  * The fields of a customer refund, named.
  *

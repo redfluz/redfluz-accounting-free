@@ -38,6 +38,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
+use function in_array;
+
 class MenuSeeder extends Seeder
 {
     /**

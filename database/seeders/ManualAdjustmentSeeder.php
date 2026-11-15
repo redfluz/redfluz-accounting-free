@@ -40,6 +40,8 @@ use LogicException;
 use stdClass;
 use Throwable;
 
+use function is_string;
+
 /**
  * Seed posted manual sales and purchase adjustments so their history pages can
  * be exercised with real posted documents and ledger rows.

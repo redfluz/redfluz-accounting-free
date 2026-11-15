@@ -39,6 +39,8 @@ use Closure;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
+use function is_array;
+
 /**
  * The fields a sales order is edited from.
  *

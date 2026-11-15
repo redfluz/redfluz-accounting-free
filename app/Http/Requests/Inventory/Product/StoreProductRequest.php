@@ -37,6 +37,8 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 
+use function in_array;
+
 /**
  * The fields a product is created from.
  *

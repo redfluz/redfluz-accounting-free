@@ -54,6 +54,10 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
+use function in_array;
+use function is_numeric;
+use function is_string;
+
 /**
  * Bank journals: money moved in or out of one money account.
  *

@@ -11,6 +11,8 @@ use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
+use function is_string;
+
 class ChartReportOutputController extends Controller
 {
     /**

@@ -64,6 +64,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function is_numeric;
+use function is_string;
+
 class QuotationController extends Controller
 {
     use GeneratesDocumentNumber;

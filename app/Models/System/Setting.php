@@ -42,6 +42,8 @@ use Spatie\Activitylog\Models\Concerns\HasActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Throwable;
 
+use function is_string;
+
 /**
  * Singleton company profile row.
  *

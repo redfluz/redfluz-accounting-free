@@ -41,6 +41,9 @@ use Spatie\Activitylog\Models\Concerns\HasActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Throwable;
 
+use function in_array;
+use function is_numeric;
+
 /**
  * @mixin Builder<ChartSetting>
  *

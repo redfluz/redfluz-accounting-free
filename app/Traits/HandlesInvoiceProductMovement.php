@@ -48,6 +48,8 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function is_numeric;
+
 trait HandlesInvoiceProductMovement
 {
     use GeneratesDocumentNumber;

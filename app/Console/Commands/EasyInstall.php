@@ -12,6 +12,8 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Symfony\Component\Process\Process;
 
+use function is_string;
+
 class EasyInstall extends Command
 {
     protected $signature = 'app:easy-install

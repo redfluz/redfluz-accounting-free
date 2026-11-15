@@ -65,6 +65,12 @@ use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
+use function count;
+use function in_array;
+use function is_array;
+use function is_numeric;
+use function is_string;
+
 /**
  * Maintain goods received notes against approved purchase orders.
  */

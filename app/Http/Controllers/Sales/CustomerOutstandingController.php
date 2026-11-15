@@ -33,6 +33,9 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+use function is_numeric;
+use function is_string;
+
 /** Display customer invoice balances using linked payment references. */
 class CustomerOutstandingController extends Controller
 {

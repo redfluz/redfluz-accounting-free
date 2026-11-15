@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use LogicException;
 
+use function in_array;
+
 class CalendarFinancialReportPeriodResolver
 {
     private const array REPORT_VIEWS = ['normal', 'q1', 'q2', 'q3', 'q4', 'whole_year', 'whole_year_compare'];

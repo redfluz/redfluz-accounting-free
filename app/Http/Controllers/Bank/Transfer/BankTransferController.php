@@ -53,6 +53,9 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
+use function is_numeric;
+use function is_string;
+
 /**
  * Bank transfers in: cash in transit reaches a bank account.
  *

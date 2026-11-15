@@ -51,6 +51,11 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function in_array;
+use function is_int;
+use function is_numeric;
+use function is_string;
+
 /**
  * Maintain Delivery Orders, physical stock issues, and delivery-based invoices.
  */

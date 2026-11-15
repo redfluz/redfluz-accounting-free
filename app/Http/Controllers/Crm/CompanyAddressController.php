@@ -17,6 +17,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
+use function is_string;
+
 class CompanyAddressController extends Controller
 {
     /**

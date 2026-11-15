@@ -36,6 +36,11 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+use function array_key_exists;
+use function count;
+use function is_array;
+use function is_string;
+
 class FinancialReportExcelExporter
 {
     /**

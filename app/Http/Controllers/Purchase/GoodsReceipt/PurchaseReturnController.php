@@ -28,6 +28,10 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function is_float;
+use function is_int;
+use function is_string;
+
 class PurchaseReturnController extends Controller
 {
     use GeneratesDocumentNumber;

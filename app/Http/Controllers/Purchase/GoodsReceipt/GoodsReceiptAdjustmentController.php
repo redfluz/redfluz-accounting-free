@@ -54,6 +54,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function is_numeric;
+use function is_string;
+
 /**
  * Correct the quantities on a posted goods received note.
  *

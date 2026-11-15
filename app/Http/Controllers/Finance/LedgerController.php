@@ -37,6 +37,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
+use function array_key_exists;
+use function is_numeric;
 use function is_string;
 
 /**

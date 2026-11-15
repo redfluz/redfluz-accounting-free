@@ -75,6 +75,9 @@ use LogicException;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
+use function array_key_exists;
+use function is_numeric;
+
 /**
  * Class PurchaseInvoiceController
  *

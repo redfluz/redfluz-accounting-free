@@ -39,6 +39,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use stdClass;
 
+use function is_numeric;
+
 /**
  * What is on each e-wallet.
  *

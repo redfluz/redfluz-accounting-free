@@ -50,6 +50,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function is_string;
+
 class CompanyController extends Controller
 {
     use ResolvesLedgerSources;

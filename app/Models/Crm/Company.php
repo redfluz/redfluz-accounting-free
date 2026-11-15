@@ -43,6 +43,9 @@ use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\HasActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
+use function is_numeric;
+use function is_string;
+
 /**
  * @mixin Builder<Company>
  *

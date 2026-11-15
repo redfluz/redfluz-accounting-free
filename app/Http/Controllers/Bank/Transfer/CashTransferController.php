@@ -51,6 +51,10 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
+use function in_array;
+use function is_numeric;
+use function is_string;
+
 /**
  * Cash transfers out: a drawer hands its surplus to cash in transit.
  *

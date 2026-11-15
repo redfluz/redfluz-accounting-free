@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+use function is_string;
+
 /**
  * Stores and serves uploaded documents.
  *

@@ -31,6 +31,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
+use function is_string;
+
 class HomeController extends Controller
 {
     /**

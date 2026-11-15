@@ -61,6 +61,9 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
+use function is_numeric;
+use function is_string;
+
 /**
  * Class JournalEntryController
  *

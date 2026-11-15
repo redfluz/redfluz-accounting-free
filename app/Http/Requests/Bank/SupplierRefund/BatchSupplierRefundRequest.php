@@ -31,6 +31,9 @@ namespace App\Http\Requests\Bank\SupplierRefund;
 use App\Http\Requests\BaseFormRequest;
 use App\Support\Traits\ChecksFilePermission;
 
+use function is_array;
+use function is_string;
+
 /**
  * The selection of refunds a batch action applies to.
  *

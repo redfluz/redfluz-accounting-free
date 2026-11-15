@@ -23,6 +23,8 @@ namespace App\Services;
 
 use InvalidArgumentException;
 
+use function array_key_exists;
+
 /** Provides the invoice layout samples stored in app/Config/finance.php. */
 class InvoiceDesignCatalog
 {

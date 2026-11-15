@@ -60,6 +60,12 @@ use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
+use function array_key_exists;
+use function count;
+use function is_array;
+use function is_numeric;
+use function is_string;
+
 /**
  * Maintain supplier purchase orders.
  *

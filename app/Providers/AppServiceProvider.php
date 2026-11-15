@@ -13,6 +13,8 @@ use Illuminate\Support\ServiceProvider;
 use Laravel\Doctor\Doctor;
 use Spatie\Backup\Events\DumpingDatabase;
 
+use function is_string;
+
 /**
  * @noinspection PhpUnused
  */

@@ -46,6 +46,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
+use function in_array;
+use function is_numeric;
+
 class ChartReportDetailController extends Controller
 {
     /**

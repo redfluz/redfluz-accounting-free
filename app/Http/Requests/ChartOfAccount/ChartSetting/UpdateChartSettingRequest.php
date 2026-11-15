@@ -37,6 +37,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
+use function is_string;
+
 /**
  * The fields a chart setting is edited from.
  *

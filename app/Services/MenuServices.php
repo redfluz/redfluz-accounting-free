@@ -32,6 +32,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use stdClass;
 
+use function is_string;
+
 class MenuServices
 {
     /**

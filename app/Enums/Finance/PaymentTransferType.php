@@ -28,6 +28,8 @@ namespace App\Enums\Finance;
 
 use App\Enums\Bank\BankAccountKind;
 
+use function in_array;
+
 enum PaymentTransferType: string
 {
     case CHEQUE = 'cheque';

@@ -56,6 +56,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ViewErrorBag;
 use Throwable;
 
+use function count;
+
 class VerifyInlineJs extends Command
 {
     protected $signature = 'verify:inline-js';

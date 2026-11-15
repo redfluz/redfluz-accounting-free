@@ -40,6 +40,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+use function is_string;
+
 class CompanyFileController extends Controller
 {
     /**

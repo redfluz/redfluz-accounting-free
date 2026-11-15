@@ -41,6 +41,10 @@ use App\Models\Sales\SalesInvoice;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
+use function in_array;
+use function is_scalar;
+use function is_string;
+
 /**
  * Link a posted ledger row back to the document that produced it.
  *

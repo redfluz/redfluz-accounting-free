@@ -39,6 +39,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use LogicException;
 
+use function is_string;
+
 /**
  * Seed inventory master data and realistic computer and phone shop products.
  */

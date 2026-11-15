@@ -7,6 +7,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
+use function in_array;
+
 class ResetApp extends Command
 {
     protected $signature = 'app:reset

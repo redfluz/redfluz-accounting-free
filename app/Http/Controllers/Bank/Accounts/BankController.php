@@ -46,6 +46,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 
+use function is_numeric;
+
 class BankController extends Controller
 {
     /**

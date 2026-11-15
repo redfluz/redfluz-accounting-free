@@ -33,6 +33,8 @@ use App\Enums\FileResources;
 use App\Enums\UploadType;
 use Illuminate\Http\UploadedFile;
 
+use function in_array;
+
 /**
  * The fields a company file is created from.
  *

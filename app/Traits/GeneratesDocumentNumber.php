@@ -31,6 +31,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Throwable;
 
+use function is_numeric;
+use function is_string;
+
 trait GeneratesDocumentNumber
 {
     /**

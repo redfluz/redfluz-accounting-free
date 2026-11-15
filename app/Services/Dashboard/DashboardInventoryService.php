@@ -9,6 +9,9 @@ use App\Models\Inventory\Product;
 use App\Models\Inventory\ProductLedger;
 use Illuminate\Support\Collection;
 
+use function is_numeric;
+use function is_object;
+
 class DashboardInventoryService
 {
     /**

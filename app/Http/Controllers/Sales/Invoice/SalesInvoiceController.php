@@ -82,6 +82,12 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
+use function array_key_exists;
+use function in_array;
+use function is_array;
+use function is_numeric;
+use function is_string;
+
 /**
  * Class SalesInvoiceController
  *

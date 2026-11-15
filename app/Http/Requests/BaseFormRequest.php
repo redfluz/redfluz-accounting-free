@@ -6,6 +6,11 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+use function is_array;
+use function is_bool;
+use function is_numeric;
+use function is_string;
+
 abstract class BaseFormRequest extends FormRequest
 {
     protected function stringOrEmpty(string $field): string

@@ -36,6 +36,9 @@ use App\Services\DecimalService;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
+use function is_numeric;
+use function is_string;
+
 /**
  * The parts of moving cash in and out of transit that both directions share.
  *

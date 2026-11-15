@@ -42,6 +42,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+use function is_string;
+
 class ContactController extends Controller
 {
     /**

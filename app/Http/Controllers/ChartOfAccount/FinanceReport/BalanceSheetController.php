@@ -36,6 +36,9 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
+use function is_array;
+use function is_string;
+
 class BalanceSheetController extends Controller
 {
     /**

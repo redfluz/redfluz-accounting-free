@@ -45,6 +45,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use LogicException;
 
+use function count;
+
 /**
  * Seed purchase orders whose receiving progress demonstrates every goods receipt
  * completion bucket.

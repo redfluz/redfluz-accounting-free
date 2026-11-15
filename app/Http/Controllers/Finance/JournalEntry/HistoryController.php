@@ -38,6 +38,8 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
+use function is_string;
+
 /**
  * Class HistoryController
  *

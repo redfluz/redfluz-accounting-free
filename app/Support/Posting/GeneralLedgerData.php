@@ -50,6 +50,8 @@ use Illuminate\Support\Str;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Data;
 
+use function is_string;
+
 /**
  * One row of the general ledger.
  *

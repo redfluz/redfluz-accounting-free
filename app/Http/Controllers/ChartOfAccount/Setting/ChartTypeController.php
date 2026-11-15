@@ -40,6 +40,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
+use function is_string;
+
 class ChartTypeController extends Controller
 {
     /**

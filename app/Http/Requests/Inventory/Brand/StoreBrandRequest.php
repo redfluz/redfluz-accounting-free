@@ -35,6 +35,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
+use function is_string;
+
 /**
  * The fields a brand is created from.
  *

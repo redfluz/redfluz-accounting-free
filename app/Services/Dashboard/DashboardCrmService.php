@@ -39,6 +39,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
+use function is_numeric;
+use function is_string;
+
 class DashboardCrmService
 {
     /**

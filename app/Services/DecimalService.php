@@ -29,6 +29,8 @@ namespace App\Services;
 use Brick\Math\BigDecimal;
 use InvalidArgumentException;
 
+use function is_numeric;
+
 final class DecimalService
 {
     /**
