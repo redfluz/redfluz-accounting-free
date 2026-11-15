@@ -193,45 +193,6 @@ class ChartSettingData extends Data
     }
 
     /**
-     * The columns a chart setting is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for timestamps the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'cogs_chart_uuid' => $this->cogsChartUuid,
-            'income_chart_uuid' => $this->incomeChartUuid,
-            'discount_chart_uuid' => $this->discountChartUuid,
-            'bank_chart_uuid' => $this->bankChartUuid,
-            'cash_chart_uuid' => $this->cashChartUuid,
-            'cash_in_transit_chart_uuid' => $this->cashInTransitChartUuid,
-            'e_wallet_chart_uuid' => $this->eWalletChartUuid,
-            'client_chart_uuid' => $this->clientChartUuid,
-            'vendor_chart_uuid' => $this->vendorChartUuid,
-            'inventory_chart_uuid' => $this->inventoryChartUuid,
-            'stock_shortage_chart_uuid' => $this->stockShortageChartUuid,
-            'stock_surplus_chart_uuid' => $this->stockSurplusChartUuid,
-            'deposit_chart_uuid' => $this->depositChartUuid,
-            'input_tax_chart_uuid' => $this->inputTaxChartUuid,
-            'output_tax_chart_uuid' => $this->outputTaxChartUuid,
-            'retained_earnings_chart_uuid' => $this->retainedEarningsChartUuid,
-            'disposal_gain_chart_uuid' => $this->disposalGainChartUuid,
-            'disposal_loss_chart_uuid' => $this->disposalLossChartUuid,
-            'employee_advance_chart_uuid' => $this->employeeAdvanceChartUuid,
-            'retained_earnings_formula' => $this->retainedEarningsFormula,
-            'closing_date' => $this->closingDate?->format('Y-m-d'),
-            'start_finance_period_month' => $this->startFinancePeriodMonth,
-            'strict_journal_posting' => $this->strictJournalPosting,
-            'is_tax_enabled' => $this->isTaxEnabled,
-        ];
-    }
-
-    /**
      * The row as the chart_settings table wants it.
      *
      * @return array<string, mixed>

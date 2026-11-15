@@ -126,22 +126,6 @@ class UserData extends Data
     }
 
     /**
-     * The columns a user is created from, and no others.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'role_id' => $this->roleId,
-            'name' => $this->name,
-            'email' => $this->email,
-            'password' => $this->password,
-            'must_change_password' => $this->mustChangePassword,
-        ];
-    }
-
-    /**
      * The row as the users table wants it.
      *
      * @return array<string, mixed>

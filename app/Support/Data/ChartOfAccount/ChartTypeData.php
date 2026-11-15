@@ -102,25 +102,6 @@ class ChartTypeData extends Data
     }
 
     /**
-     * The columns a chart type is created from, and no others.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'name' => $this->name,
-            'isDelete' => $this->isDelete,
-            'isDefault' => $this->isDefault,
-            'isAsset' => $this->isAsset,
-            'isLiability' => $this->isLiability,
-            'isEquity' => $this->isEquity,
-            'isIncome' => $this->isIncome,
-            'isExpenses' => $this->isExpenses,
-        ];
-    }
-
-    /**
      * Build from the model, which has already cast its own columns.
      *
      * Not Data::from($model->getAttributes()): that reads the raw row, where a

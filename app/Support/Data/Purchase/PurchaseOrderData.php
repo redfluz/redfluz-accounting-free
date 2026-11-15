@@ -188,44 +188,6 @@ class PurchaseOrderData extends Data
     }
 
     /**
-     * The columns a purchase order is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for approved_by and every other column the model fills in
-     * for itself, and the order would be written already unattributed.
-     *
-     * So the creation columns are named one by one, and the columns the model owns
-     * are simply absent from the array. What is left out is not forgotten; it is
-     * the part that had not happened yet when this document was raised.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'company_id' => $this->companyId,
-            'contact_id' => $this->contactId,
-            'document_number' => $this->documentNumber,
-            'purchase_type' => $this->purchaseType?->value,
-            'supplier_reference_number' => $this->supplierReferenceNumber,
-            'supplier_sales_order_number' => $this->supplierSalesOrderNumber,
-            'company_name' => $this->companyName,
-            'contact_name' => $this->contactName,
-            'date' => $this->date?->format('Y-m-d'),
-            'expected_date' => $this->expectedDate?->format('Y-m-d'),
-            'credit_term_days' => $this->creditTermDays,
-            'due_date' => $this->dueDate?->format('Y-m-d'),
-            'is_partial_received' => $this->isPartialReceived,
-            'is_received' => $this->isReceived,
-            'subtotal' => $this->subtotal,
-            'tax_amount' => $this->taxAmount,
-            'total_amount' => $this->totalAmount,
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the purchase_orders table wants it.
      *
      * @return array<string, mixed>

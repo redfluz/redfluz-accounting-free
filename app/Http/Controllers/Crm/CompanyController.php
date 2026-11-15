@@ -310,7 +310,16 @@ class CompanyController extends Controller
             $data->logoPath = $this->storeUpload($request->file('logo'), 'companies', self::PUBLIC_DISK);
         }
 
-        $company = Company::query()->create($data->toCreateRow());
+        $company = Company::query()->create([
+            'name' => $data->name,
+            'email' => $data->email,
+            'phone' => $data->phone,
+            'address' => $data->address,
+            'is_debtor' => $data->isDebtor === null ? null : (int) $data->isDebtor,
+            'is_creditor' => $data->isCreditor === null ? null : (int) $data->isCreditor,
+            'is_courier' => $data->isCourier === null ? null : (int) $data->isCourier,
+            'logo_path' => $data->logoPath,
+        ]);
         if (filled($company->address)) {
             $company->addresses()->create([
                 'name' => __('companies.addresses.main_address'),

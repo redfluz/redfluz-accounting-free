@@ -132,28 +132,6 @@ class JournalEntryData extends Data
     }
 
     /**
-     * The columns a journal entry is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for timestamps and status the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'document_number' => $this->entryNumber,
-            'reference_number' => $this->referenceNumber,
-            'date' => $this->date?->format('Y-m-d'),
-            'total_debit' => $this->totalDebit,
-            'total_credit' => $this->totalCredit,
-            'status' => $this->status?->value,
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the journal_entries table wants it.
      *
      * @return array<string, mixed>

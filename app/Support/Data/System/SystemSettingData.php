@@ -162,34 +162,6 @@ class SystemSettingData extends Data
     }
 
     /**
-     * The columns a system setting is created from, and no others.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'currency_id' => $this->currencyId,
-            'company_name' => $this->companyName,
-            'company_email' => $this->companyEmail,
-            'company_phone' => $this->companyPhone,
-            'company_mobile' => $this->companyMobile,
-            'company_fax' => $this->companyFax,
-            'company_website' => $this->companyWebsite,
-            'company_registration_no' => $this->companyRegistrationNo,
-            'company_tax_no' => $this->companyTaxNo,
-            'address' => $this->address,
-            'company_postcode' => $this->companyPostcode,
-            'company_city' => $this->companyCity,
-            'company_state' => $this->companyState,
-            'company_country' => $this->companyCountry,
-            'logo_path' => $this->logoPath,
-            'short_date_format' => $this->shortDateFormat,
-            'long_date_format' => $this->longDateFormat,
-        ];
-    }
-
-    /**
      * The row as the settings table wants it.
      *
      * @return array<string, mixed>

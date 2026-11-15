@@ -140,33 +140,6 @@ class BankData extends Data
     /**
      * @return array<string, mixed>
      */
-    public function toCreateRow(): array
-    {
-        return [
-            'chart_id' => $this->chartId,
-            'name' => $this->name,
-            'account_name' => $this->accountName,
-            'account_number' => $this->accountNumber,
-            'account_type' => $this->accountType,
-            'branch_name' => $this->branchName,
-            'bank_code' => $this->bankCode,
-            'swift_code' => $this->swiftCode,
-            'iban' => $this->iban,
-            'routing_number' => $this->routingNumber,
-            'country_code' => $this->countryCode,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'website' => $this->website,
-            'address' => $this->address,
-            'notes' => $this->notes,
-            'is_active' => $this->isActive,
-            'is_default' => $this->isDefault ?? false,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
     public function toRow(): array
     {
         return [

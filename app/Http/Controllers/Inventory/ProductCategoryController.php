@@ -68,7 +68,11 @@ class ProductCategoryController extends Controller
     {
         $data = ProductCategoryData::from($request->validated());
 
-        ProductCategory::query()->create($data->toCreateRow());
+        ProductCategory::query()->create([
+            'code' => $data->code,
+            'name' => $data->name,
+            'is_active' => $data->isActive === null ? null : (int) $data->isActive,
+        ]);
 
         return redirect()->route('inventory.product-categories.index')
             ->with('success', FlashMessage::created(FileResources::PRODUCT_CATEGORIES));

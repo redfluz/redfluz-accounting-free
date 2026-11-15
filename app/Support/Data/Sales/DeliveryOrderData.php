@@ -150,35 +150,6 @@ class DeliveryOrderData extends Data
     }
 
     /**
-     * The columns a delivery order is created from, and no others.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'id' => $this->id,
-            'document_number' => $this->documentNumber,
-            'sales_order_id' => $this->salesOrderId,
-            'company_address_id' => $this->companyAddressId,
-            'stock_location_id' => $this->stockLocationId,
-            'stock_location_name' => $this->stockLocationName,
-            'delivery_date' => $this->deliveryDate?->format('Y-m-d'),
-            'recipient_name' => $this->recipientName,
-            'recipient_phone' => $this->recipientPhone,
-            'delivery_address' => $this->deliveryAddress,
-            'courier_company_id' => $this->courierCompanyId,
-            'courier' => $this->courier,
-            'tracking_number' => $this->trackingNumber,
-            'shipping_date' => $this->shippingDate?->format('Y-m-d'),
-            'shipping_status' => $this->shippingStatus?->value,
-            'status' => $this->status->value ?? DeliveryOrderStatus::DRAFT->value,
-            'attachment_path' => $this->attachmentPath,
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the delivery_orders table wants it.
      *
      * @return array<string, mixed>

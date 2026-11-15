@@ -50,18 +50,6 @@ class GoodsReceiptAdjustmentData extends Data
     /**
      * @return array<string, mixed>
      */
-    public function toCreateRow(): array
-    {
-        return [
-            'date' => $this->date,
-            'notes' => $this->notes,
-            'lines' => $this->lines ?? [],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
     public function toRow(): array
     {
         return [

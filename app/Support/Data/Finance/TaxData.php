@@ -116,26 +116,6 @@ class TaxData extends Data
     }
 
     /**
-     * The columns a tax is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for timestamps the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'code' => $this->code,
-            'name' => $this->name,
-            'rate' => $this->rate,
-            'default_mode' => $this->defaultMode?->value,
-            'is_active' => $this->isActive,
-        ];
-    }
-
-    /**
      * The row as the taxes table wants it.
      *
      * @return array<string, mixed>

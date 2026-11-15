@@ -472,9 +472,27 @@ class ProductController extends Controller
         $product = null;
         try {
             DB::transaction(function () use ($data, $request, &$storedPaths, $uploadedImages, $variantRows, &$product): void {
-                $product = new Product;
-                $product->fill($data->toCreateRow());
-                $product->save();
+                $product = Product::query()->create([
+                    'name' => $data->name,
+                    'sku' => $data->sku,
+                    'barcode' => $data->barcode,
+                    'mpn' => $data->mpn,
+                    'brand_id' => $data->brandId,
+                    'supplier_company_id' => $data->supplierCompanyId,
+                    'product_category_id' => $data->productCategoryId,
+                    'product_type_id' => $data->productTypeId,
+                    'base_price' => $data->basePrice,
+                    'selling_price' => $data->sellingPrice,
+                    'warranty_months' => $data->warrantyMonths,
+                    'default_tax_id' => $data->defaultTaxId,
+                    'default_discount_id' => $data->defaultDiscountId,
+                    'description' => $data->description,
+                    'is_service' => (int) $data->isService,
+                    'is_product' => (int) $data->isProduct,
+                    'default_acquisition_type' => $data->defaultAcquisitionType?->value,
+                    'reorder_level' => $data->reorderLevel,
+                    'reorder_quantity' => $data->reorderQuantity,
+                ]);
 
                 $now = now();
                 $rows = $variantRows->map(function (array $variant) use ($now, $product): array {

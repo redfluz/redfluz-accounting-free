@@ -206,40 +206,6 @@ class ProductData extends Data
     }
 
     /**
-     * The columns a product is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Variant-only columns are absent
-     * because a parent product has no variant name, details or inheritance flag.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'name' => $this->name,
-            'sku' => $this->sku,
-            'barcode' => $this->barcode,
-            'mpn' => $this->mpn,
-            'brand_id' => $this->brandId,
-            'supplier_company_id' => $this->supplierCompanyId,
-            'product_category_id' => $this->productCategoryId,
-            'product_type_id' => $this->productTypeId,
-            'base_price' => $this->basePrice,
-            'selling_price' => $this->sellingPrice,
-            'warranty_months' => $this->warrantyMonths,
-            'default_tax_id' => $this->defaultTaxId,
-            'default_discount_id' => $this->defaultDiscountId,
-            'description' => $this->description,
-            'is_service' => $this->isService === null ? null : (int) $this->isService,
-            'is_product' => $this->isProduct === null ? null : (int) $this->isProduct,
-            'default_acquisition_type' => $this->defaultAcquisitionType?->value,
-            'reorder_level' => $this->reorderLevel,
-            'reorder_quantity' => $this->reorderQuantity,
-        ];
-    }
-
-    /**
      * The row as the products table wants it.
      *
      * @return array<string, mixed>

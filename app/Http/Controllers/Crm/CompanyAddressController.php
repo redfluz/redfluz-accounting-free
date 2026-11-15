@@ -97,7 +97,10 @@ class CompanyAddressController extends Controller
             }
 
             $company->addresses()->create([
-                ...$data->toCreateRow(),
+                'company_id' => $data->companyId,
+                'name' => $data->name,
+                'phone' => $data->phone,
+                'address' => $data->address,
                 'is_default' => $isDefault,
             ]);
         });

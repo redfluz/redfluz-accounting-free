@@ -108,7 +108,26 @@ class BankController extends Controller
         $data->iban = filled($data->iban) ? strtoupper(str_replace(' ', '', $data->iban)) : null;
         $data->countryCode = strtoupper($data->countryCode ?? '');
         $data->isActive = $request->boolean('is_active');
-        $bank = Bank::query()->create($data->toCreateRow());
+        $bank = Bank::query()->create([
+            'chart_id' => $data->chartId,
+            'name' => $data->name,
+            'account_name' => $data->accountName,
+            'account_number' => $data->accountNumber,
+            'account_type' => $data->accountType,
+            'branch_name' => $data->branchName,
+            'bank_code' => $data->bankCode,
+            'swift_code' => $data->swiftCode,
+            'iban' => $data->iban,
+            'routing_number' => $data->routingNumber,
+            'country_code' => $data->countryCode,
+            'email' => $data->email,
+            'phone' => $data->phone,
+            'website' => $data->website,
+            'address' => $data->address,
+            'notes' => $data->notes,
+            'is_active' => $data->isActive,
+            'is_default' => $data->isDefault ?? false,
+        ]);
 
         return redirect()->route('bank.banks.show', $bank)
             ->with('success', FlashMessage::created(FileResources::BANKS));

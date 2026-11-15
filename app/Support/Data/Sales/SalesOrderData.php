@@ -139,32 +139,6 @@ class SalesOrderData extends Data
     }
 
     /**
-     * The columns a sales order is created from, and no others.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'id' => $this->id,
-            'document_number' => $this->documentNumber,
-            'company_id' => $this->companyId,
-            'contact_id' => $this->contactId,
-            'company_name' => $this->companyName,
-            'contact_name' => $this->contactName,
-            'quotation_id' => $this->quotationId,
-            'customer_reference_number' => $this->customerReferenceNumber,
-            'order_date' => $this->orderDate?->format('Y-m-d'),
-            'expected_delivery_date' => $this->expectedDeliveryDate?->format('Y-m-d'),
-            'status' => $this->status->value ?? SalesOrderStatus::DRAFT->value,
-            'subtotal' => $this->subtotal,
-            'total_amount' => $this->totalAmount,
-            'notes' => $this->notes,
-            'attachment_path' => $this->attachmentPath,
-        ];
-    }
-
-    /**
      * The row as the sales_orders table wants it.
      *
      * @return array<string, mixed>

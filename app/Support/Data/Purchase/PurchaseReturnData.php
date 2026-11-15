@@ -161,26 +161,6 @@ class PurchaseReturnData extends Data
     }
 
     /**
-     * The columns a purchase return is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for every column the model fills in for itself, and the
-     * return would be written already unattributed.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'source_entry_id' => $this->sourceEntryId,
-            'quantity' => $this->quantity,
-            'date' => $this->date?->format('Y-m-d'),
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the product_ledgers table wants it.
      *
      * @return array<string, mixed>

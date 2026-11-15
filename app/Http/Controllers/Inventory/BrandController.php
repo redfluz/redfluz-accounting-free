@@ -87,9 +87,11 @@ class BrandController extends Controller
     {
         $data = BrandData::from($request->validated());
 
-        $brand = new Brand;
-        $brand->fill($data->toCreateRow());
-        $brand->save();
+        $brand = Brand::query()->create([
+            'name' => $data->name,
+            'description' => $data->description,
+            'is_active' => $data->isActive === null ? null : (int) $data->isActive,
+        ]);
 
         return redirect()->route('inventory.brands.show', $brand)
             ->with('success', FlashMessage::created(FileResources::BRANDS));

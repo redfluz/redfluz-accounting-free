@@ -108,23 +108,6 @@ class BrandData extends Data
     }
 
     /**
-     * The columns a brand is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'name' => $this->name,
-            'description' => $this->description,
-            'is_active' => $this->isActive === null ? null : (int) $this->isActive,
-        ];
-    }
-
-    /**
      * The row as the brands table wants it.
      *
      * @return array<string, mixed>

@@ -97,7 +97,11 @@ class EWalletAccountController extends Controller
     public function store(StoreEWalletAccountRequest $request): RedirectResponse
     {
         $data = EWalletAccountData::from($request->validated());
-        $eWalletAccount = EWalletAccount::query()->create($data->toCreateRow());
+        $eWalletAccount = EWalletAccount::query()->create([
+            'chart_id' => $data->chartId,
+            'name' => $data->name,
+            'account_name' => $data->accountName ?? $data->name,
+        ]);
 
         return redirect()->route('bank.e-wallet-accounts.show', $eWalletAccount)
             ->with('success', FlashMessage::created(FileResources::BANKS));

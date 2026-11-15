@@ -139,27 +139,6 @@ class CompanyFileData extends Data
     }
 
     /**
-     * The columns a company file is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'company_id' => $this->companyId,
-            'title' => $this->title,
-            'notes' => $this->notes,
-            'file_path' => $this->filePath,
-            'file_name' => $this->fileName,
-            'mime_type' => $this->mimeType,
-            'file_size' => $this->fileSize,
-        ];
-    }
-
-    /**
      * The row as the company_files table wants it.
      *
      * @return array<string, mixed>

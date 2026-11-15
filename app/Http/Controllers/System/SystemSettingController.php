@@ -91,7 +91,25 @@ class SystemSettingController extends Controller
 
         DB::transaction(function () use ($setting, $data): void {
             if ($setting === null) {
-                Setting::query()->create($data->toCreateRow());
+                Setting::query()->create([
+                    'currency_id' => $data->currencyId,
+                    'company_name' => $data->companyName,
+                    'company_email' => $data->companyEmail,
+                    'company_phone' => $data->companyPhone,
+                    'company_mobile' => $data->companyMobile,
+                    'company_fax' => $data->companyFax,
+                    'company_website' => $data->companyWebsite,
+                    'company_registration_no' => $data->companyRegistrationNo,
+                    'company_tax_no' => $data->companyTaxNo,
+                    'address' => $data->address,
+                    'company_postcode' => $data->companyPostcode,
+                    'company_city' => $data->companyCity,
+                    'company_state' => $data->companyState,
+                    'company_country' => $data->companyCountry,
+                    'logo_path' => $data->logoPath,
+                    'short_date_format' => $data->shortDateFormat,
+                    'long_date_format' => $data->longDateFormat,
+                ]);
 
                 return;
             }

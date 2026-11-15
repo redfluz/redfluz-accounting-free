@@ -120,25 +120,6 @@ class ContactData extends Data
     }
 
     /**
-     * The columns a contact is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'company_id' => $this->companyId,
-            'name' => $this->name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'position' => $this->position,
-        ];
-    }
-
-    /**
      * The row as the contacts table wants it.
      *
      * @return array<string, mixed>

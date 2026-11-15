@@ -80,20 +80,6 @@ class EWalletAccountData extends Data
     /**
      * @return array<string, mixed>
      */
-    public function toCreateRow(): array
-    {
-        return [
-            'chart_id' => $this->chartId,
-            'name' => $this->name,
-            // The form only collects "name"; the required account_name column
-            // mirrors it so the row always satisfies the schema.
-            'account_name' => $this->accountName ?? $this->name,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
     public function toRow(): array
     {
         return [

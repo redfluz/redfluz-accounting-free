@@ -136,34 +136,6 @@ class QuotationData extends Data
     }
 
     /**
-     * The columns a quotation is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for every column the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'id' => $this->id,
-            'document_number' => $this->documentNumber,
-            'company_id' => $this->companyId,
-            'company_name' => $this->companyName,
-            'contact_id' => $this->contactId,
-            'contact_name' => $this->contactName,
-            'reference_number' => $this->referenceNumber,
-            'date' => $this->date?->format('Y-m-d'),
-            'expiry_date' => $this->expiryDate?->format('Y-m-d'),
-            'attachment_path' => $this->attachmentPath,
-            'status' => $this->status->value ?? QuotationStatus::DRAFT->value,
-            'is_converted' => 0,
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the quotations table wants it.
      *
      * @return array<string, mixed>

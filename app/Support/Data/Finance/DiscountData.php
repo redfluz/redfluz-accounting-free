@@ -124,28 +124,6 @@ class DiscountData extends Data
     }
 
     /**
-     * The columns a discount is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for timestamps the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'code' => $this->code,
-            'name' => $this->name,
-            'type' => $this->type?->value,
-            'value' => $this->value,
-            'starts_at' => $this->startsAt?->format('Y-m-d'),
-            'ends_at' => $this->endsAt?->format('Y-m-d'),
-            'is_active' => $this->isActive,
-        ];
-    }
-
-    /**
      * The row as the discounts table wants it.
      *
      * @return array<string, mixed>

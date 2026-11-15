@@ -121,25 +121,6 @@ class CompanyAddressData extends Data
     }
 
     /**
-     * The columns a company address is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'company_id' => $this->companyId,
-            'name' => $this->name,
-            'phone' => $this->phone,
-            'address' => $this->address,
-            'is_default' => $this->isDefault === null ? null : (int) $this->isDefault,
-        ];
-    }
-
-    /**
      * The row as the company_addresses table wants it.
      *
      * @return array<string, mixed>

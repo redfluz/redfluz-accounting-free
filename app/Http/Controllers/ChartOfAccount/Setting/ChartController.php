@@ -110,7 +110,15 @@ class ChartController extends Controller
         $data = ChartData::from($request->validated());
         $this->validateReportGroup($data);
 
-        Chart::query()->create($data->toCreateRow());
+        Chart::query()->create([
+            'chart_type_id' => $data->chartTypeId,
+            'report_group' => $data->reportGroup?->value,
+            'code' => $data->code,
+            'name' => $data->name,
+            'isBank' => $data->isBank ?? false,
+            'isDebtor' => $data->isDebtor ?? false,
+            'isCreditor' => $data->isCreditor ?? false,
+        ]);
 
         return redirect()
             ->route('chart-of-account.charts.index')

@@ -142,33 +142,6 @@ class PurchaseInvoiceData extends Data
     }
 
     /**
-     * The columns a purchase invoice is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for every column the model fills in for itself, and the
-     * invoice would be written already unattributed.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'company_id' => $this->companyId,
-            'contact_id' => $this->contactId,
-            'purchase_type' => $this->purchaseType?->value,
-            'date' => $this->date?->format('Y-m-d'),
-            'credit_term_days' => $this->creditTermDays,
-            'due_date' => $this->dueDate?->format('Y-m-d'),
-            'document_number' => $this->documentNumber,
-            'reference_number' => $this->referenceNumber,
-            'company_name' => $this->companyName,
-            'attachment_path' => $this->attachmentPath,
-            'notes' => $this->invoiceNotes,
-        ];
-    }
-
-    /**
      * The row as the ap_ledgers table wants it.
      *
      * @return array<string, mixed>

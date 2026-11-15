@@ -71,7 +71,12 @@ class ProductTypeController extends Controller
     {
         $data = ProductTypeData::from($request->validated());
 
-        ProductType::query()->create($data->toCreateRow());
+        ProductType::query()->create([
+            'product_category_id' => $data->productCategoryId,
+            'code' => $data->code,
+            'name' => $data->name,
+            'is_active' => $data->isActive === null ? null : (int) $data->isActive,
+        ]);
 
         return redirect()->route('inventory.product-types.index')
             ->with('success', FlashMessage::created(FileResources::PRODUCT_TYPES));

@@ -57,7 +57,7 @@ use Spatie\LaravelData\Data;
  * What the document is made of is carried by {@see ReceiptLineData}, one
  * entry per side of the figure. The account ids are held here as well, because
  * they arrive on the form with the rest and the controller needs them to write
- * those lines; they are not columns of this table and toCreateRow leaves them out.
+ * those lines; they are not columns of this table and the insert leaves them out.
  *
  * The reference number is the reason the document exists. It names the receipt,
  * invoice or payment being received, paid or undone, and without it the figure is
@@ -85,7 +85,7 @@ class ReceiptData extends Data
 
         // The form says "amount". The column says "total_amount", because on a
         // document the amount is the total. Mapping the property to the form's
-        // name and letting toCreateRow write the column's name keeps each honest
+        // name and using the column's name in the insert keeps each honest
         // instead of making the form field a second thing called amount.
         #[MapName('amount')]
         public ?string $totalAmount = null,
@@ -246,44 +246,6 @@ class ReceiptData extends Data
             updatedAt: self::moment($model->updated_at),
             deletedAt: self::moment($model->deleted_at),
         );
-    }
-
-    /**
-     * The columns a refund is created from, and no others.
-     *
-     * Not toRow(): that writes all thirty columns, which is right when a row is
-     * being reproduced but wrong when one is being made. Creating from the full
-     * row would insert null for created_by, approved_by and every other column the
-     * model fills in for itself, and the refund would be written already
-     * unattributed.
-     *
-     * So the creation columns are named one by one, and the columns the model owns
-     * are simply absent from the array. What is left out is not forgotten; it is
-     * the part that had not happened yet when this document was raised.
-     *
-     * The two account ids are absent because they are not columns of this table.
-     * They become the document's lines, which the controller writes.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'id' => $this->id,
-            'document_number' => $this->documentNumber,
-            'company_id' => $this->companyId,
-            'bank_account_id' => $this->bankAccountId,
-            'cash_account_id' => $this->cashAccountId,
-            'e_wallet_account_id' => $this->eWalletAccountId,
-            'company_name' => $this->companyName,
-            'date' => $this->date?->format('Y-m-d'),
-            'status' => $this->status->value,
-            'payment_transfer_type' => $this->paymentTransferType?->value,
-            'reference_number' => $this->referenceNumber,
-            'attachment_path' => $this->attachmentPath,
-            'notes' => $this->notes,
-            'total_amount' => $this->amount(),
-        ];
     }
 
     /**

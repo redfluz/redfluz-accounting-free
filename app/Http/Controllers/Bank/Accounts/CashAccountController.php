@@ -102,7 +102,12 @@ class CashAccountController extends Controller
     public function store(StoreCashAccountRequest $request): RedirectResponse
     {
         $data = CashAccountData::from($request->validated());
-        $cashAccount = CashAccount::query()->create($data->toCreateRow());
+        $cashAccount = CashAccount::query()->create([
+            'chart_id' => $data->chartId,
+            'name' => $data->name,
+            'account_name' => $data->accountName ?? $data->name,
+            'asset_location_id' => $data->assetLocationId,
+        ]);
 
         return redirect()->route('bank.cash-accounts.show', $cashAccount)
             ->with('success', FlashMessage::created(FileResources::BANKS));

@@ -122,7 +122,13 @@ class ContactController extends Controller
     {
         $data = ContactData::from($request->validated());
 
-        Contact::query()->create($data->toCreateRow());
+        Contact::query()->create([
+            'company_id' => $data->companyId,
+            'name' => $data->name,
+            'email' => $data->email,
+            'phone' => $data->phone,
+            'position' => $data->position,
+        ]);
 
         return redirect()
             ->route('crm.contacts.index')

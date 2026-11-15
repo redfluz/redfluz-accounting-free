@@ -136,30 +136,6 @@ class CompanyData extends Data
     }
 
     /**
-     * The columns a company is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for created_at and every other column the model fills in
-     * for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'name' => $this->name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'address' => $this->address,
-            'is_debtor' => $this->isDebtor === null ? null : (int) $this->isDebtor,
-            'is_creditor' => $this->isCreditor === null ? null : (int) $this->isCreditor,
-            'is_courier' => $this->isCourier === null ? null : (int) $this->isCourier,
-            'logo_path' => $this->logoPath,
-        ];
-    }
-
-    /**
      * The row as the companies table wants it.
      *
      * @return array<string, mixed>

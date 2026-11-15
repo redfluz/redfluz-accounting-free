@@ -146,33 +146,6 @@ class ChartReportDetailData extends Data
     }
 
     /**
-     * The columns a chart report detail is created from, and no others.
-     *
-     * Not toRow(): that writes all columns, which is right when a row is being
-     * reproduced but wrong when one is being made. Creating from the full row
-     * would insert null for timestamps the model fills in for itself.
-     *
-     * @return array<string, mixed>
-     */
-    public function toCreateRow(): array
-    {
-        return [
-            'chart_report_id' => $this->chartReportId,
-            'parent_id' => $this->parentId,
-            'chart_id' => $this->chartId,
-            'code' => $this->code,
-            'name' => $this->name,
-            'chart_report_type' => $this->chartReportType,
-            'chart_total_report_type' => $this->chartTotalReportType,
-            'chart_type' => $this->chartType,
-            'chart_report_group' => $this->chartReportGroup,
-            'formula' => $this->formula,
-            'line' => $this->line,
-            'notes' => $this->notes,
-        ];
-    }
-
-    /**
      * The row as the chart_report_details table wants it.
      *
      * @return array<string, mixed>
